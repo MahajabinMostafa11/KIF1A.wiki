@@ -1,6 +1,13 @@
 ---
 type: index
 up: "[[WIKI-INDEX]]"
+mondo:
+  - "MONDO:0700307"
+  - "MONDO:0971149"
+  - "MONDO:0013656"
+  - "MONDO:0013634"
+created: "2026-08-17"
+timestamp: "2026-08-17T16:28:09Z"
 ---
 
 # KIF1A
