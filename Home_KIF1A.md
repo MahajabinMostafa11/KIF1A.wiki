@@ -7,7 +7,7 @@ mondo:
   - "MONDO:0013656"
   - "MONDO:0013634"
 created: "2026-08-17"
-timestamp: "2026-08-17T16:28:09Z"
+timestamp: "2026-08-17T16:31:11Z"
 ---
 
 # KIF1A
@@ -26,7 +26,10 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
      curated human-facing nav surface, not a comprehensive catalog —
      leave that to the Index. -->
 
-*No categories yet. Add them here as the wiki grows.*
+### KIF1A-Associated Neurological Disorder (KAND)
+- [KIF1A-Associated Neurological Disorder](KIF1A-Associated-Neurological-Disorder) — gene overview and hub for the four confirmed disease subtypes
+- [Spastic Paraplegia 30A](Spastic-Paraplegia-30A) — autosomal dominant HSP
+- [NESCAV Syndrome](NESCAV-Syndrome) — autosomal dominant, formerly MRD9
 
 ## Getting Started
 
