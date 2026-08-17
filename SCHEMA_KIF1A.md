@@ -1,6 +1,8 @@
 ---
 type: reference
 up: "[[Home_KIF1A]]"
+created: "2026-08-17"
+timestamp: "2026-08-17T16:28:09Z"
 ---
 
 # Wiki Schema — KIF1A
@@ -46,12 +48,15 @@ tags: [topic-a, topic-b]
 **Required fields**:
 - `type:` — what kind of page this is (use `untyped` if unsure)
 - `up:` — parent page in the hierarchy (usually a category page or index)
+- `created:` — the page's original creation date (`YYYY-MM-DD`)
+- `timestamp:` — full UTC ISO 8601 datetime of the last substantive edit
 
 **Optional typed edges** (add when the relationship is clear):
 - `source:` — literature or raw source this page summarizes
 - `extends:` — concept or page this builds upon
 - `supports:` / `criticizes:` — claim or page this provides evidence for or against
 - `related:` — lateral connection (prefer specific edges above when possible)
+- `mondo:` — MONDO disease ontology id(s) grounding this page (see MONDO Grounding below)
 
 **Rules**:
 - Every page gets frontmatter — no exceptions
@@ -59,6 +64,37 @@ tags: [topic-a, topic-b]
 - Cross-references in frontmatter use `[[Page-Name]]` wikilink format for Obsidian compatibility
 - Cross-references in body text use `[Display](Page-Name)` format for GitHub wiki compatibility
 - The frontmatter feeds the knowledge graph pipeline for SPARQL queries
+
+## MONDO Grounding and OKF Timestamps
+
+Three frontmatter fields carry provenance and ontology grounding across every page in this wiki.
+
+### `mondo:`
+
+Grounds a page against the [MONDO disease ontology](https://monarchinitiative.org). KIF1A causes multiple distinct diseases, so the field's shape depends on what the page covers:
+
+- **LIST, on `Home_KIF1A.md`**: while pages are gene-heterogeneous (i.e. before per-disease subtype pages exist), `mondo:` on Home carries one entry per distinct KIF1A-associated disease, e.g.:
+  ```yaml
+  mondo:
+    - "MONDO:0700307"   # spastic paraplegia 30A, autosomal dominant
+    - "MONDO:0971149"   # spastic paraplegia 30B, autosomal recessive
+    - "MONDO:0013656"   # NESCAV syndrome / MRD9
+    - "MONDO:0013634"   # HSN2C
+  ```
+- **SINGLE, on an individual subtype page**: once ingest creates a dedicated page for one KIF1A-associated disease (e.g. a page specifically about SPG30A), that page's `mondo:` is a single scalar id — the one MONDO term the page is actually about. Do not list multiple ids on a subtype-specific page; if a claim spans more than one disease, it belongs on a page one level up (or `related:` to the sibling subtype pages).
+- Always verify a `MONDO:` id via the Monarch API (or `https://monarchinitiative.org/OMIM:<id>`) before writing it — confirm the id is not deprecated and its OMIM cross-reference is exact, not merely related. Do not guess ids from memory.
+
+### `timestamp:`
+
+The OKF-conformant field (Google Cloud Open Knowledge Format spec, June 2026) recording the full UTC ISO 8601 datetime of a page's last substantive edit:
+```yaml
+timestamp: "2026-08-17T16:28:09Z"
+```
+Generate it with `date -u +%Y-%m-%dT%H:%M:%SZ`. Update it on every substantive edit — content, frontmatter, or structural changes. There is no `modified:` field; `modified:` has been retired project-wide in favor of `timestamp:`.
+
+### `created:`
+
+The page's original creation date, `YYYY-MM-DD` (`date +%Y-%m-%d`). Set once, at page creation, and **never updated after creation** — even when the page is substantively edited later (that's what `timestamp:` is for).
 
 ## Page types
 
@@ -206,7 +242,7 @@ When new sources, experiments, or milestones arrive:
 
 1. Read the source material
 2. Discuss key takeaways with the user
-3. Create new pages or update existing ones (with frontmatter)
+3. Create new pages or update existing ones (with frontmatter). For any EXISTING page whose content changes, set `timestamp:` to the current UTC datetime (`date -u +%Y-%m-%dT%H:%M:%SZ`).
 4. Update cross-references on all affected pages
 5. Update `index_KIF1A.md`
 6. Append to `log_KIF1A.md`
